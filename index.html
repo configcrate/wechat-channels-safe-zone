@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在发布前预览微信视频号界面遮挡，检查字幕、标题、人物和按钮是否处于安全区域。文件只在浏览器本地处理。">
+  <meta name="theme-color" content="#101a17">
+  <title>视频号安全区检查器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="视频号安全区检查器首页">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <span data-i18n="brand">视频号安全区检查器</span>
+    </a>
+    <div class="header-actions">
+      <span class="local-badge"><span aria-hidden="true">●</span> <span data-i18n="localBadge">仅本地处理</span></span>
+      <button class="language-button" id="languageButton" type="button" aria-label="Switch to English">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow" data-i18n="eyebrow">发布之前，先看一眼</p>
+      <h1 data-i18n="headline">别让视频号界面<br><span>挡住你的重点。</span></h1>
+      <p class="hero-copy" data-i18n="intro">拖入视频或封面，立即预览昵称、文案和操作按钮可能覆盖的位置。无需上传，文件不会离开你的设备。</p>
+      <div class="hero-points" aria-label="Highlights">
+        <span><b>01</b><span data-i18n="pointOne">拖入素材</span></span>
+        <i aria-hidden="true">→</i>
+        <span><b>02</b><span data-i18n="pointTwo">检查遮挡</span></span>
+        <i aria-hidden="true">→</i>
+        <span><b>03</b><span data-i18n="pointThree">放心发布</span></span>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="workspaceTitle">
+      <div class="preview-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker" data-i18n="previewKicker">实时预览</p>
+            <h2 id="workspaceTitle" data-i18n="previewTitle">微信视频号播放界面</h2>
+          </div>
+          <span class="ratio-badge">9:16 · 1080 × 1920</span>
+        </div>
+
+        <div class="phone-shell">
+          <div class="media-stage" id="mediaStage">
+            <div class="sample-media" id="sampleMedia" aria-hidden="true">
+              <div class="sample-glow"></div>
+              <span>CONFIG<br>CRATE</span>
+              <p data-i18n="sampleText">把重要标题放在这里</p>
+            </div>
+            <img id="imagePreview" alt="" hidden>
+            <video id="videoPreview" playsinline controls hidden></video>
+
+            <div class="danger-layer" id="dangerLayer" aria-hidden="true">
+              <div class="danger danger-top"></div>
+              <div class="danger danger-right"></div>
+              <div class="danger danger-bottom"></div>
+            </div>
+
+            <div class="safe-outline" id="safeOutline" aria-hidden="true">
+              <span data-i18n="safeArea">重要内容安全区</span>
+            </div>
+
+            <div class="wechat-ui" id="wechatUi" aria-hidden="true">
+              <div class="ui-top"><span>‹</span><b data-i18n="channels">视频号</b><span>•••</span></div>
+              <div class="ui-actions">
+                <div class="avatar">C</div>
+                <div><span>♡</span><small>128</small></div>
+                <div><span>◯</span><small>36</small></div>
+                <div><span>☆</span><small data-i18n="favorite">收藏</small></div>
+                <div><span>↗</span><small data-i18n="share">分享</small></div>
+              </div>
+              <div class="ui-copy">
+                <b>@ConfigCrate</b>
+                <p data-i18n="mockCaption">一个简单好用的小工具，发布前先检查画面遮挡…</p>
+                <span data-i18n="mockMusic">♫ 原声 · ConfigCrate</span>
+              </div>
+              <div class="ui-bottom"><span data-i18n="writeComment">写评论</span><b>⌂</b></div>
+            </div>
+
+            <label class="drop-prompt" id="dropPrompt" for="fileInput">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <b data-i18n="dropTitle">把视频或封面拖到这里</b>
+              <small data-i18n="dropTypes">MP4、WebM、MOV、JPG、PNG、WebP</small>
+              <em data-i18n="chooseFile">选择文件</em>
+            </label>
+            <input id="fileInput" type="file" accept="video/mp4,video/webm,video/quicktime,image/jpeg,image/png,image/webp" hidden>
+          </div>
+        </div>
+        <p class="preview-note" data-i18n="previewNote">预览采用保守安全区。微信版本、手机屏幕和文案长度可能让实际覆盖范围发生变化。</p>
+      </div>
+
+      <aside class="controls-panel">
+        <div class="controls-heading">
+          <p class="panel-kicker" data-i18n="controlsKicker">检查设置</p>
+          <h2 data-i18n="controlsTitle">看清每一处遮挡</h2>
+        </div>
+
+        <div class="file-summary" id="fileSummary" hidden>
+          <div class="file-icon" aria-hidden="true">▣</div>
+          <div><b id="fileName"></b><small id="fileMeta"></small></div>
+          <button id="removeFile" type="button" aria-label="Remove file">×</button>
+        </div>
+
+        <fieldset>
+          <legend data-i18n="overlayLegend">显示内容</legend>
+          <label class="switch-row">
+            <span><b data-i18n="uiLabel">视频号界面</b><small data-i18n="uiHelp">昵称、文案和操作按钮</small></span>
+            <input id="uiToggle" type="checkbox" checked><i></i>
+          </label>
+          <label class="switch-row">
+            <span><b data-i18n="dangerLabel">危险区域</b><small data-i18n="dangerHelp">可能被覆盖或裁切的位置</small></span>
+            <input id="dangerToggle" type="checkbox" checked><i></i>
+          </label>
+          <label class="switch-row">
+            <span><b data-i18n="safeLabel">安全区边框</b><small data-i18n="safeHelp">字幕、人脸和 CTA 建议放在框内</small></span>
+            <input id="safeToggle" type="checkbox" checked><i></i>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend data-i18n="fitLegend">素材适配</legend>
+          <div class="segmented" role="group" aria-label="Media fit">
+            <button class="is-active" data-fit="cover" type="button" data-i18n="fill">铺满</button>
+            <button data-fit="contain" type="button" data-i18n="fit">完整显示</button>
+          </div>
+        </fieldset>
+
+        <div class="zone-key">
+          <div><span class="key-red"></span><p><b data-i18n="dangerKey">红色：危险区域</b><small data-i18n="dangerKeyHelp">避免放标题、字幕、人脸和二维码</small></p></div>
+          <div><span class="key-green"></span><p><b data-i18n="safeKey">绿色：建议安全区</b><small data-i18n="safeKeyHelp">把重要内容完整保留在边框内</small></p></div>
+        </div>
+
+        <button class="download-button" id="downloadOverlay" type="button">
+          <span aria-hidden="true">↓</span><span><b data-i18n="downloadTitle">下载透明安全区 PNG</b><small data-i18n="downloadHelp">可直接叠加到剪映、PR、AE 等编辑器</small></span>
+        </button>
+        <p class="privacy-line"><span aria-hidden="true">◆</span> <span data-i18n="privacy">图片和视频只由你的浏览器读取，不会上传到任何服务器。</span></p>
+      </aside>
+    </section>
+
+    <section class="how-it-works">
+      <div class="section-intro">
+        <p class="panel-kicker" data-i18n="howKicker">只做一件事</p>
+        <h2 data-i18n="howTitle">发布前，避免一次返工。</h2>
+      </div>
+      <div class="steps">
+        <article><b>01</b><h3 data-i18n="stepOneTitle">拖入成片</h3><p data-i18n="stepOneBody">支持视频和封面图片，打开后立即在本地预览。</p></article>
+        <article><b>02</b><h3 data-i18n="stepTwoTitle">播放检查</h3><p data-i18n="stepTwoBody">重点查看开头标题、字幕、人物和结尾提示。</p></article>
+        <article><b>03</b><h3 data-i18n="stepThreeTitle">回去调整</h3><p data-i18n="stepThreeBody">下载透明蒙版，放进你的剪辑软件作为参考图层。</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><span data-i18n="builtBy">由</span> <a href="https://configcrate.com/" target="_blank" rel="noreferrer">ConfigCrate</a> <span data-i18n="builtEnd">制作。</span></p>
+    <p data-i18n="disclaimer">非微信官方产品，也不隶属于腾讯。界面覆盖范围仅供发布前检查参考。</p>
+  </footer>
+  <canvas id="exportCanvas" width="1080" height="1920" hidden></canvas>
+  <script src="app.js"></script>
+</body>
+</html>

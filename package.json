@@ -1,0 +1,10 @@
+{
+  "name": "wechat-channels-safe-zone",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local-only safe-zone preview for WeChat Channels videos and cover images.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
